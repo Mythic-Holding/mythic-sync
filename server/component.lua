@@ -47,6 +47,7 @@ function RetrieveComponents()
 	Callbacks = exports["mythic-base"]:FetchComponent("Callbacks")
 	Chat = exports["mythic-base"]:FetchComponent("Chat")
 	Sync = exports["mythic-base"]:FetchComponent("Sync")
+	Version = exports["mythic-base"]:FetchComponent("Version")
 	RegisterChatCommands()
 end
 
@@ -58,6 +59,7 @@ AddEventHandler("Core:Shared:Ready", function()
 		"Chat",
 		"Status",
 		"Inventory",
+		"Version",
 	}, function(error)
 		if #error > 0 then
 			return
@@ -65,6 +67,7 @@ AddEventHandler("Core:Shared:Ready", function()
 		RetrieveComponents()
 
 		StartThreads()
+		Version:Check('Mythic-Framework/Mythic-VersionCheckers', GetCurrentResourceName())
 	end)
 end)
 
